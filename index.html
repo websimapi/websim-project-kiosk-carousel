@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Kiosk Carousel</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="animated-bg">
+        <div class="circle c1"></div>
+        <div class="circle c2"></div>
+        <div class="circle c3"></div>
+        <div class="circle c4"></div>
+        <div class="circle c5"></div>
+    </div>
+    <div class="container">
+        <header>
+            <h1>Project Kiosk Carousel</h1>
+            <p>Claim your space and share your websim creation with the world</p>
+          <br>
+            <p class="tips-hint">💡 Each 100♦ tip = 5 more minutes for kiosk time</p>
+        </header>
+
+        <div id="tips-container">
+            <h2>Top Tips</h2>
+            <div id="tips-list">
+                <!-- Tips will be loaded here -->
+            </div>
+        </div>
+        
+        <div class="carousel-container">
+            <div class="carousel-track" id="carousel-track">
+                <!-- Kiosks will be generated here -->
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="scroll-btn" id="scroll-left">←</button>
+            <button class="scroll-btn" id="scroll-right">→</button>
+            <button class="scroll-btn" id="scroll-latest" title="Go to latest claimed">★</button>
+            <label class="autoscroll-label">
+                <input type="checkbox" id="autoscroll-toggle">
+                Auto-scroll
+            </label>
+        </div>
+    </div>
+    
+    <!-- Modal for claiming kiosk -->
+    <div class="modal" id="claim-modal">
+        <div class="modal-content">
+            <h2>Claim Your Kiosk</h2>
+            <form id="claim-form">
+                <div class="form-group">
+                    <label for="message">Message (32 characters max)</label>
+                    <input type="text" id="message" maxlength="32" required>
+                    <span class="char-count">0/32</span>
+                </div>
+                <div class="form-group">
+                    <label for="project-url">Or paste project URL</label>
+                    <div class="url-input-group">
+                        <input type="url" id="project-url" placeholder="e.g. https://websim.com/p/...">
+                        <button type="button" id="load-from-url-btn">Load</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Choose your project</label>
+                    <div id="project-list-container">
+                        <!-- User projects will be loaded here -->
+                    </div>
+                    <div id="project-list-pagination" class="pagination-controls">
+                        <button type="button" id="prev-project-page" disabled>&larr; Prev</button>
+                        <button type="button" id="next-project-page" disabled>Next &rarr;</button>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" id="cancel-btn">Cancel</button>
+                    <button type="submit">Claim Kiosk</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/websim-socket@1/dist/websim-socket.umd.js"></script>
+    <script src="script.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
